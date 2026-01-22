@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire de réclamation - Île-de-France Mobilités</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1972D2;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #25303B;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .form-content {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #E63946;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        input[type="time"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #0088CE;
+            box-shadow: 0 0 0 3px rgba(0, 136, 206, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        select {
+            cursor: pointer;
+            background-color: white;
+        }
+
+        .btn-submit, .btn-preview {
+            width: 100%;
+            padding: 16px;
+            background: #1972D2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-preview {
+            background: #25303B;
+            margin-bottom: 15px;
+        }
+
+        .btn-submit:hover, .btn-preview:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(25, 114, 210, 0.4);
+        }
+
+        .btn-preview:hover {
+            box-shadow: 0 6px 20px rgba(37, 48, 59, 0.4);
+        }
+
+        .btn-submit:active, .btn-preview:active {
+            transform: translateY(0);
+        }
+
+        #preview {
+            display: none;
+            margin-bottom: 25px;
+        }
+
+        #preview.visible {
+            display: block;
+        }
+
+        .info-box {
+            background: #F0F7FF;
+            border-left: 4px solid #0088CE;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+
+        .info-box p {
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        @media (max-width: 600px) {
+            .form-content {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Formulaire de réclamation</h1>
+            <p>Lignes de bus Keolis - Carrières-sur-Seine</p>
+        </div>
+
+        <div class="form-content">
+            <div class="info-box">
+                <p>Ce formulaire vous permet de générer une proposition de réclamation par e-mail à partir des quelques informations renseignées.</p>
+                <p style="margin-top: 10px; font-weight: 600; color: #E63946;">/!\ N.B. : Il s'agit d'un outil d'aide dans une démarche d'amélioration du service. Veuillez vérifier la conformité et la probité des informations renseignées dans l'e-mail et rester courtois. Le contenu de l'e-mail envoyé est sous l'entière responsabilité de son expéditeur. /!\</p>
+            </div>
+
+            <form id="complaintForm">
+                <div class="form-group">
+                    <label for="prenom">Prénom <span class="required">*</span></label>
+                    <input type="text" id="prenom" name="prenom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nom">Nom <span class="required">*</span></label>
+                    <input type="text" id="nom" name="nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="ligne">Ligne concernée <span class="required">*</span></label>
+                    <select id="ligne" name="ligne" required>
+                        <option value="">-- Sélectionnez une ligne --</option>
+                        <option value="A - Houilles - Carrières-sur-Seine <> Le Vésinet - Le Pecq">A - Houilles - Carrières-sur-Seine <> Le Vésinet - Le Pecq</option>
+                        <option value="L - Houilles - Carrières-sur-Seine <> Mayoly">L - Houilles - Carrières-sur-Seine <> Mayoly</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="direction">Direction de la ligne <span class="required">*</span></label>
+                    <select id="direction" name="direction" required disabled>
+                        <option value="">-- Sélectionnez d'abord une ligne --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="arret">Arrêt concerné <span class="required">*</span></label>
+                    <select id="arret" name="arret" required disabled>
+                        <option value="">-- Sélectionnez d'abord une ligne --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="motif">Motif de la réclamation <span class="required">*</span></label>
+                    <select id="motif" name="motif" required>
+                        <option value="">-- Sélectionnez un motif --</option>
+                        <option value="Retard">Retard</option>
+                        <option value="Suppression">Suppression</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date du dysfonctionnement <span class="required">*</span></label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="horaire">Horaire normal de passage <span class="required">*</span></label>
+                    <input type="time" id="horaire" name="horaire" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message personnel</label>
+                    <textarea id="message" name="message" placeholder="Ajoutez des commentaires supplémentaires (optionnel)"></textarea>
+                </div>
+
+                <div class="form-group" id="preview">
+                    <label for="previewText">Aperçu de l'e-mail</label>
+                    <textarea id="previewText" readonly style="background-color: #f5f5f5; cursor: default;"></textarea>
+                </div>
+
+                <button type="button" class="btn-preview" onclick="generatePreview()">Générer aperçu</button>
+                <button type="submit" class="btn-submit">Générer Réclamation</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Variable globale pour stocker les données des horaires
+        let busData = [];
+
+        // Écouteur d'événement pour le champ "ligne"
+        document.getElementById('ligne').addEventListener('change', function() {
+            const ligne = this.value;
+            let jsonFile;
+            let directions = [];
+
+            if (ligne === "A - Houilles - Carrières-sur-Seine <> Le Vésinet - Le Pecq") {
+                jsonFile = 'horaires_busA_with_directions.json';
+                directions = ["Houilles - Carrières-sur-Seine", "Le Vésinet - Le Pecq"];
+            } else if (ligne === "L - Houilles - Carrières-sur-Seine <> Mayoly") {
+                jsonFile = 'horaires_busL_with_directions.json';
+                directions = ["Houilles - Carrières-sur-Seine", "Mayoly"];
+            } else {
+                return;
+            }
+
+            // Remplir la liste des directions
+            const directionSelect = document.getElementById('direction');
+            directionSelect.innerHTML = '<option value="">-- Sélectionnez une direction --</option>';
+            directions.forEach(direction => {
+                const option = document.createElement('option');
+                option.value = direction;
+                option.textContent = direction;
+                directionSelect.appendChild(option);
+            });
+
+            // Charger les données JSON
+            fetch(jsonFile)
+                .then(response => response.json())
+                .then(data => {
+                    busData = data;
+                    // Remplir la liste des arrêts
+                    const arretSelect = document.getElementById('arret');
+                    arretSelect.innerHTML = '<option value="">-- Sélectionnez un arrêt --</option>';
+                    busData.forEach(stop => {
+                        const option = document.createElement('option');
+                        option.value = stop.nom;
+                        option.textContent = stop.nom;
+                        arretSelect.appendChild(option);
+                    });
+                });
+        });
+
+        // Écouteurs d'événement pour les champs "arret", "direction" et "date"
+        document.getElementById('arret').addEventListener('change', updateHoraires);
+        document.getElementById('direction').addEventListener('change', updateHoraires);
+        document.getElementById('date').addEventListener('change', updateHoraires);
+
+        function updateHoraires() {
+            const arret = document.getElementById('arret').value;
+            const direction = document.getElementById('direction').value;
+            const dateInput = document.getElementById('date').value;
+
+            if (!arret || !direction || !dateInput) {
+                return;
+            }
+
+            const date = new Date(dateInput);
+            const jour = date.getDay(); // 0 = dimanche, 6 = samedi
+
+            let periode;
+            if (jour === 0 || jour === 6) {
+                periode = 'dimanche-feries';
+            } else {
+                periode = 'lundi-vendredi';
+            }
+
+            const stop = busData.find(s => s.nom === arret);
+            const directionData = stop ? stop.directions.find(d => d.direction === direction) : null;
+            const horaires = directionData ? directionData.horaires[periode] : [];
+
+            const horaireSelect = document.getElementById('horaire');
+            horaireSelect.innerHTML = '<option value="">-- Sélectionnez un horaire --</option>';
+            horaires.forEach(horaire => {
+                const option = document.createElement('option');
+                option.value = horaire;
+                option.textContent = horaire;
+                horaireSelect.appendChild(option);
+            });
+        }
+
+        const ligneSelect = document.getElementById('ligne');
+        const directionSelect = document.getElementById('direction');
+        const arretSelect = document.getElementById('arret');
+        const dateInput = document.getElementById('date');
+
+        // Définir la date du jour par défaut et empêcher les dates futures
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+        dateInput.max = today;
+
+        ligneSelect.addEventListener('change', function() {
+            const selectedLigne = this.value;
+            
+            directionSelect.innerHTML = '<option value="">-- Sélectionnez une direction --</option>';
+            arretSelect.innerHTML = '<option value="">-- Sélectionnez un arrêt --</option>';
+            
+            if (selectedLigne && ligneData[selectedLigne]) {
+                directionSelect.disabled = false;
+                arretSelect.disabled = false;
+                
+                ligneData[selectedLigne].directions.forEach(dir => {
+                    const option = document.createElement('option');
+                    option.value = dir;
+                    option.textContent = dir;
+                    directionSelect.appendChild(option);
+                });
+                
+                ligneData[selectedLigne].arrets.forEach(arr => {
+                    const option = document.createElement('option');
+                    option.value = arr;
+                    option.textContent = arr;
+                    arretSelect.appendChild(option);
+                });
+            } else {
+                directionSelect.disabled = true;
+                arretSelect.disabled = true;
+            }
+        });
+
+        document.getElementById('complaintForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const prenom = document.getElementById('prenom').value;
+            const nom = document.getElementById('nom').value;
+            const ligne = document.getElementById('ligne').value;
+            const direction = document.getElementById('direction').value;
+            const arret = document.getElementById('arret').value;
+            const motif = document.getElementById('motif').value;
+            const date = document.getElementById('date').value;
+            const horaire = document.getElementById('horaire').value;
+            const message = document.getElementById('message').value;
+
+            // Formater la date en français
+            const dateObj = new Date(date + 'T00:00:00');
+            const dateFormatted = dateObj.toLocaleDateString('fr-FR');
+
+            // Créer l'objet de l'email
+            const subject = `Réclamation Bus Keolis Argenteuil Boucles de Seine - ${motif} - ${dateFormatted}`;
+            
+            // Créer le corps de l'email
+            const motifText = motif === "Retard" ? "le retard" : "la suppression";
+            
+            let body = `Madame, Monsieur,
+
+Je me permets de vous écrire pour exprimer ma profonde préoccupation concernant les conditions déplorables des usagers des lignes de bus A et L exploitées par Keolis à Carrières-sur-Seine.
+
+Ainsi, en date du **${dateFormatted}** j'ai personnellement subi **${motifText}** de la Ligne **${ligne}** en direction de **${direction}** à l'arrêt **${arret}** à **${horaire}**.
+`;
+
+            if (message) {
+                body += `\n${message}\n`;
+            }
+
+            body += `
+Les retards et les fréquences insuffisantes des bus causent des désagréments importants pour les usagers, affectant leur ponctualité et leur capacité à planifier leurs déplacements. De plus, le manque de fiabilité de la communication des dessertes aggrave la situation, laissant les usagers dans l'ignorance des perturbations et des retards.
+
+Je vous serais gré de bien vouloir me tenir informé des mesures que vous comptez prendre pour améliorer la situation et pour sanctionner Keolis en cas de non-respect de ses obligations contractuelles.`;
+
+            body += `\n\nVeuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+**${prenom} ${nom}**
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RÉCAPITULATIF DES INFORMATIONS DE LA RÉCLAMATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Prénom                          		: ${prenom}
+Nom                             		: ${nom}
+Ligne concernée                			: ${ligne}
+Direction                       		: ${direction}
+Arrêt concerné                  		: ${arret}
+Motif                          			: ${motif}
+Date du dysfonctionnement      			: ${dateFormatted}
+Horaire normal                  		: ${horaire}
+${message ? 'Message personnel          : ' + message : ''}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
+
+            // Créer le lien mailto avec les destinataires en cc
+            const mailto = `mailto:transport@casgbs.fr?cc=mairie@carrières-sur-seine.fr;jp.valentin@carrières-sur-seine.fr;a.debourrousse@carrières-sur-seine.fr;sandrine.pasquiou@keolis.com;valerie.pecresse@iledefrance.fr;Marie.Lebec@assemblee-nationale.fr&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            window.location.href = mailto;
+        });
+    </script>
+</body>
+</html>
